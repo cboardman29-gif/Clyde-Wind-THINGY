@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TriBlade Lab</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="stage" aria-label="Wind turbine test stage">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Wind turbine prototype bench</p>
+            <h1>TriBlade Lab</h1>
+          </div>
+          <div class="run-controls" aria-label="Simulation controls">
+            <button id="test-toggle" class="primary" type="button">Run Test</button>
+            <button id="reset" type="button" title="Reset design">Reset</button>
+          </div>
+        </header>
+
+        <div class="canvas-wrap">
+          <canvas id="turbine" width="1200" height="900" aria-label="Animated wind turbine preview"></canvas>
+          <div class="wind-overlay" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div class="readouts" aria-label="Test results">
+          <article>
+            <span>RPM</span>
+            <strong id="rpm">0</strong>
+          </article>
+          <article>
+            <span>Power</span>
+            <strong id="power">0 W</strong>
+          </article>
+          <article>
+            <span>Efficiency</span>
+            <strong id="efficiency">0%</strong>
+          </article>
+          <article>
+            <span>Vibration</span>
+            <strong id="vibration">0.00</strong>
+          </article>
+          <article>
+            <span>Balance</span>
+            <strong id="balance">100</strong>
+          </article>
+        </div>
+      </section>
+
+      <aside class="panel" aria-label="Blade customization panel">
+        <section class="test-settings">
+          <div class="section-title">
+            <h2>Wind Tunnel</h2>
+            <span id="status-pill">idle</span>
+          </div>
+          <label>
+            Wind speed
+            <output id="wind-output">11 m/s</output>
+            <input id="wind" type="range" min="3" max="25" step="0.5" value="11" />
+          </label>
+          <label>
+            Air density
+            <output id="density-output">1.225 kg/m3</output>
+            <input id="density" type="range" min="0.8" max="1.35" step="0.005" value="1.225" />
+          </label>
+          <label>
+            Generator load
+            <output id="load-output">55%</output>
+            <input id="load" type="range" min="5" max="100" step="1" value="55" />
+          </label>
+        </section>
+
+        <section>
+          <div class="section-title">
+            <h2>Blade Editor</h2>
+            <div class="tabs" role="tablist" aria-label="Select blade">
+              <button class="tab active" data-blade="0" type="button">1</button>
+              <button class="tab" data-blade="1" type="button">2</button>
+              <button class="tab" data-blade="2" type="button">3</button>
+            </div>
+          </div>
+
+          <div class="tool-row">
+            <button id="copy-all" type="button">Copy To All</button>
+            <button id="randomize" type="button">Randomize</button>
+          </div>
+
+          <form id="blade-form" class="blade-form">
+            <label>
+              Length
+              <output data-for="length">82</output>
+              <input name="length" type="range" min="35" max="115" step="1" />
+            </label>
+            <label>
+              Root width
+              <output data-for="rootWidth">18</output>
+              <input name="rootWidth" type="range" min="8" max="32" step="1" />
+            </label>
+            <label>
+              Tip width
+              <output data-for="tipWidth">6</output>
+              <input name="tipWidth" type="range" min="2" max="18" step="1" />
+            </label>
+            <label>
+              Pitch
+              <output data-for="pitch">12 deg</output>
+              <input name="pitch" type="range" min="-5" max="32" step="1" />
+            </label>
+            <label>
+              Curvature
+              <output data-for="curve">18</output>
+              <input name="curve" type="range" min="-36" max="42" step="1" />
+            </label>
+            <label>
+              Sweep
+              <output data-for="sweep">9</output>
+              <input name="sweep" type="range" min="-25" max="30" step="1" />
+            </label>
+            <label>
+              Thickness
+              <output data-for="thickness">48%</output>
+              <input name="thickness" type="range" min="10" max="100" step="1" />
+            </label>
+            <label>
+              Surface roughness
+              <output data-for="roughness">12%</output>
+              <input name="roughness" type="range" min="0" max="75" step="1" />
+            </label>
+            <label>
+              Material weight
+              <output data-for="weight">44%</output>
+              <input name="weight" type="range" min="15" max="100" step="1" />
+            </label>
+            <label class="color-row">
+              Color
+              <input name="color" type="color" />
+            </label>
+          </form>
+        </section>
+
+        <section class="presets">
+          <h2>Presets</h2>
+          <div class="tool-row">
+            <button data-preset="fast" type="button">Fast</button>
+            <button data-preset="torque" type="button">Torque</button>
+            <button data-preset="storm" type="button">Storm</button>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
